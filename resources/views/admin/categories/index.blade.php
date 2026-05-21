@@ -35,9 +35,9 @@
                 </tr>
             </thead>
             <tbody class="divide-y border-t">
-                @forelse($categories as $category)
+                @forelse($categories as $index => $category)
                 <tr class="hover:bg-slate-50/50 transition">
-                    <td class="px-8 py-6 font-bold text-slate-400">{{ $category->id }}</td>
+                    <td class="px-8 py-6 font-bold text-slate-400">{{ $index + 1 }}</td>
                     <td class="px-8 py-6">
                         <p class="font-black text-slate-800">{{ $category->name }}</p>
                     </td>

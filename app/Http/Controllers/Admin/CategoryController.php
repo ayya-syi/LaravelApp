@@ -18,7 +18,7 @@ class CategoryController extends Controller
                   ->orWhere('slug', 'LIKE', '%' . $request->search . '%');
         }
 
-        $categories = $query->withCount('events')->latest()->paginate(10);
+        $categories = $query->withCount('events')->oldest()->paginate(10);
         return view('admin.categories.index', compact('categories'));
     }
 

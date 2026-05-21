@@ -20,6 +20,11 @@ Route::get('/ticket', function () {
     return view('ticket');
 })->name('ticket');
 
+// Logout
+Route::post('/logout', function () {
+    return redirect('/');
+})->name('logout');
+
 // Panel Admin
 Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
     // Dashboard Admin

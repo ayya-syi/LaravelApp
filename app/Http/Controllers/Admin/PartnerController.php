@@ -17,7 +17,7 @@ class PartnerController extends Controller
             $query->where('name', 'LIKE', '%' . $request->search . '%');
         }
 
-        $partners = $query->latest()->paginate(10);
+        $partners = $query->oldest()->paginate(10);
         return view('admin.partners.index', compact('partners'));
     }
 

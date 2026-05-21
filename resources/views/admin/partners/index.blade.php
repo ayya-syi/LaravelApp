@@ -34,9 +34,9 @@
                 </tr>
             </thead>
             <tbody class="divide-y border-t">
-                @forelse($partners as $partner)
+                @forelse($partners as $index => $partner)
                 <tr class="hover:bg-slate-50/50 transition">
-                    <td class="px-8 py-6 font-bold text-slate-400">{{ $partner->id }}</td>
+                    <td class="px-8 py-6 font-bold text-slate-400">{{ $index + 1 }}</td>
                     <td class="px-8 py-6">
                         <img src="{{ $partner->logo_url }}" alt="{{ $partner->name }}" class="h-12 w-auto object-contain rounded bg-slate-50 p-1">
                     </td>

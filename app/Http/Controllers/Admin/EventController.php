@@ -9,10 +9,16 @@ use Illuminate\Http\Request;
 
 class EventController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        // Memakai relasi dan pengaturan limit paginasi (10 entri per halaman)
-        $events = Event::with('category')->latest()->paginate(10);
+        $query = Event::with('category');
+
+        if ($request->has('search') && $request->search != '') {
+            $query->where('title', 'LIKE', '%' . $request->search . '%')
+                  ->orWhere('location', 'LIKE', '%' . $request->search . '%');
+        }
+
+        $events = $query->oldest()->paginate(10);
         return view('admin.events.index', compact('events'));
     }
 
