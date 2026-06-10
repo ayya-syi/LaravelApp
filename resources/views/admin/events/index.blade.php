@@ -40,7 +40,12 @@
                 <tr class="hover:bg-slate-50/50 transition">
                     <td class="px-8 py-6 font-bold text-slate-400">{{ $index + 1 }}</td>
                     <td class="px-8 py-6">
-                        <p class="font-black text-slate-800">{{ $event->title }}</p>
+                        <div class="flex items-center gap-4">
+                            <img src="{{ ($event->poster_path && Storage::disk('public')->exists($event->poster_path))
+                                 ? asset('storage/' . $event->poster_path)
+                                 : 'https://placehold.co/16x20' }}" class="w-16 h-20 rounded-xl object-cover shadow-sm">
+                            <p class="font-black text-slate-800">{{ $event->title }}</p>
+                        </div>
                     </td>
                     <td class="px-8 py-6">
                         <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-medium">{{ $event->category->name }}</span>

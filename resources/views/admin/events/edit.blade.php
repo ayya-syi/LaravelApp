@@ -108,6 +108,25 @@
                 </div>
             </div>
 
+            <div class="border-t pt-6">
+                <h3 class="text-lg font-bold text-slate-800 mb-4">Poster Event (Opsional)</h3>
+                
+                @if($event->poster_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($event->poster_path))
+                <div class="mb-6">
+                    <p class="text-sm font-medium text-slate-600 mb-3">Gambar Saat Ini:</p>
+                    <img src="{{ asset('storage/' . $event->poster_path) }}" alt="{{ $event->title }}" class="w-40 h-52 rounded-2xl object-cover shadow-md">
+                </div>
+                @endif
+
+                <label class="block mb-2 font-medium text-slate-700">Upload Gambar Baru</label>
+                <input type="file" name="poster" accept="image/*" 
+                    class="w-full border-2 {{ $errors->has('poster') ? 'border-red-500' : 'border-slate-200' }} p-3 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                @error('poster')
+                    <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                @enderror
+                <p class="text-xs text-slate-400 mt-2">Format: JPG, PNG, GIF | Maksimal: 10MB</p>
+            </div>
+
             <div class="pt-6 flex gap-4">
                 <a href="{{ route('admin.events.index') }}"
                     class="px-6 py-3 border-2 border-slate-200 rounded-xl font-bold text-slate-700 hover:bg-slate-50 transition">

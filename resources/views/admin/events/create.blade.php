@@ -108,6 +108,12 @@
                 </div>
             </div>
 
+             <div class="mb-6">
+                <label class="block mb-2 font-medium text-gray-700">Poster Event (Opsional)</label>
+                <input type="file" name="poster" accept="image/*" class="w-full border border-gray-300 p-2.5 rounded">
+                <p class="text-xs text-slate-400 mt-2">Format: JPG, PNG, GIF | Maksimal: 10MB</p>
+            </div>
+
             <div class="pt-6 flex gap-4">
                 <a href="{{ route('admin.events.index') }}"
                     class="px-6 py-3 border-2 border-slate-200 rounded-xl font-bold text-slate-700 hover:bg-slate-50 transition">
@@ -118,6 +124,7 @@
                     Simpan Event
                 </button>
             </div>
+
         </form>
     </div>
 @endsection

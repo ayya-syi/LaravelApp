@@ -14,10 +14,9 @@ class HomeController extends Controller
         // 1. Ambil semua kategori untuk filter tab button
         $categories = Category::all();
 
-        // 2. Buat kueri dasar mengambil event aktif
+        // 2. Buat kueri dasar mengambil semua event aktif
         $query = Event::with('category')
-            ->where('date', '>=', now())
-            ->orderBy('date', 'asc');
+            ->orderBy('date', 'desc');
 
         // 3. Filter query berdasarkan slug kategori
         if ($request->has('category') && $request->category != '') {

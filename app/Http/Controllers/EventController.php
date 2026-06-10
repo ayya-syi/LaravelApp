@@ -25,13 +25,18 @@ class EventController extends Controller
         return view('welcome', compact('categories', 'events'));
     }
 
-    public function show()
+    public function show(\App\Models\Event $event)
     {
-        return view('event-detail');
+    // Mengambil daftar kategori untuk keperluan menu footer
+        $categories = \App\Models\Category::all();
+        
+        // Me-render view dengan membawa data kategori dan data spesifik acara tersebut
+        return view('event-detail', compact('categories', 'event'));
     }
 
-    public function checkout()
+    public function checkout($id)
     {
-        return view('checkout');
+        $event = Event::findOrFail($id);
+        return view('checkout', compact('event'));
     }
 }
